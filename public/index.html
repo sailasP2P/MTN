@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Loan Simulator — Page 1</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: #f3f6fb;
+      color: #111827;
+    }
+    .topbar {
+      background: #0b4f9c;
+      color: #ffffff;
+      padding: 14px 18px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+    }
+    .badge {
+      background: #ffcc00;
+      color: #111827;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: 0.9rem;
+    }
+    .wrap {
+      max-width: 500px;
+      margin: 24px auto;
+      padding: 0 14px 32px;
+    }
+    .hero {
+      text-align: center;
+      margin-bottom: 18px;
+    }
+    .hero h1 {
+      margin: 0 0 6px;
+      color: #0b4f9c;
+      font-size: 1.65rem;
+    }
+    .hero p {
+      margin: 0;
+      color: #4b5563;
+      font-size: 0.92rem;
+    }
+    .card {
+      background: #ffffff;
+      border-radius: 16px;
+      padding: 22px;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+    }
+    h2 {
+      margin: 0 0 16px;
+      color: #0b4f9c;
+      font-size: 1.25rem;
+    }
+    .slider-box {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 14px;
+    }
+    .slider-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+      font-weight: 600;
+    }
+    .pill {
+      background: #ffcc00;
+      color: #111827;
+      padding: 4px 10px;
+      border-radius: 8px;
+      font-weight: 800;
+      font-size: 0.88rem;
+    }
+    input[type="range"] {
+      width: 100%;
+      accent-color: #0b4f9c;
+    }
+    .bounds {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.8rem;
+      color: #6b7280;
+      margin-top: 4px;
+    }
+    .repayment {
+      border: 1.5px solid #0b4f9c;
+      background: #f0f7ff;
+      border-radius: 12px;
+      padding: 16px;
+      text-align: center;
+      margin: 16px 0;
+    }
+    .monthly {
+      font-size: 1.6rem;
+      font-weight: 800;
+      color: #0b4f9c;
+      margin: 4px 0;
+    }
+    .btn {
+      width: 100%;
+      padding: 14px;
+      border: none;
+      border-radius: 10px;
+      background: #ffcc00;
+      color: #111827;
+      font-weight: 800;
+      font-size: 1rem;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <span class="badge">MTN</span>
+    <span>MoMo Loan Portal</span>
+  </div>
+
+  <div class="wrap">
+    <div class="hero">
+      <h1>Get your loan quickly and easily</h1>
+      <p>Fast approval • Competitive rates • Flexible terms</p>
+    </div>
+
+    <div class="card">
+      <h2>Loan simulator</h2>
+
+      <div class="slider-box">
+        <div class="slider-top">
+          <span>Loan amount</span>
+          <span class="pill" id="amtText">250,000 UGX</span>
+        </div>
+        <input id="amtSlider" type="range" min="25000" max="2500000" step="5000" value="250000" />
+        <div class="bounds">
+          <span>25,000 UGX</span>
+          <span>2,500,000 UGX</span>
+        </div>
+      </div>
+
+      <div class="slider-box">
+        <div class="slider-top">
+          <span>Loan duration</span>
+          <span class="pill" id="monthsText">12 months</span>
+        </div>
+        <input id="monthsSlider" type="range" min="6" max="60" step="1" value="12" />
+        <div class="bounds">
+          <span>6 months</span>
+          <span>60 months</span>
+        </div>
+      </div>
+
+      <div class="repayment">
+        <div>Monthly repayment</div>
+        <div class="monthly" id="monthlyText">21,875 UGX</div>
+        <small style="color:#4b5563;">Interest rate: 5% per year</small>
+      </div>
+
+      <button type="button" class="btn" id="requestBtn">REQUEST NOW</button>
+    </div>
+  </div>
+
+  <script>
+    const CURRENCY = 'UGX';
+    const ANNUAL_RATE = 0.05;
+
+    const amtSlider = document.getElementById('amtSlider');
+    const monthsSlider = document.getElementById('monthsSlider');
+    const amtText = document.getElementById('amtText');
+    const monthsText = document.getElementById('monthsText');
+    const monthlyText = document.getElementById('monthlyText');
+
+    function updateSim() {
+      const p = Number(amtSlider.value);
+      const n = Number(monthsSlider.value);
+      const total = p + (p * ANNUAL_RATE * (n / 12));
+      const monthly = Math.round(total / n);
+
+      amtText.textContent = `${p.toLocaleString()} ${CURRENCY}`;
+      monthsText.textContent = `${n} months`;
+      monthlyText.textContent = `${monthly.toLocaleString()} ${CURRENCY}`;
+    }
+
+    amtSlider.addEventListener('input', updateSim);
+    monthsSlider.addEventListener('input', updateSim);
+    updateSim();
+
+    document.getElementById('requestBtn').addEventListener('click', () => {
+      const draft = JSON.parse(sessionStorage.getItem('loanDraft') || '{}');
+      draft.amount = Number(amtSlider.value);
+      draft.months = Number(monthsSlider.value);
+      sessionStorage.setItem('loanDraft', JSON.stringify(draft));
+      window.location.href = '/page2.html';
+    });
+  </script>
+</body>
+</html>
