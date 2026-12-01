@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Loan Application — Step 3 of 3</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: #f3f6fb;
+      color: #111827;
+    }
+    .topbar {
+      background: #0b4f9c;
+      color: #ffffff;
+      padding: 14px 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 700;
+    }
+    .topbar a {
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 0.92rem;
+    }
+    .badge {
+      background: #ffcc00;
+      color: #111827;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: 0.9rem;
+    }
+    .wrap {
+      max-width: 500px;
+      margin: 24px auto;
+      padding: 0 14px 32px;
+    }
+    .card {
+      background: #ffffff;
+      border-radius: 16px;
+      padding: 22px;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+    }
+    h1 {
+      margin: 0 0 4px;
+      text-align: center;
+      color: #0b4f9c;
+      font-size: 1.45rem;
+    }
+    .step-label {
+      text-align: center;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: #6b7280;
+      letter-spacing: 0.04em;
+    }
+    .progress {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin: 14px 0 20px;
+    }
+    .bar {
+      height: 5px;
+      border-radius: 999px;
+      background: #0b4f9c;
+    }
+    label {
+      display: block;
+      font-weight: 600;
+      font-size: 0.9rem;
+      margin-top: 14px;
+    }
+    input, select {
+      width: 100%;
+      padding: 11px 12px;
+      margin-top: 6px;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      font-size: 0.96rem;
+      font-family: inherit;
+    }
+    .summary {
+      background: #f8fafc;
+      border-left: 4px solid #0b4f9c;
+      border-radius: 10px;
+      padding: 14px;
+      margin-top: 18px;
+    }
+    .summary-title {
+      font-size: 0.82rem;
+      font-weight: 800;
+      color: #0b4f9c;
+      margin-bottom: 8px;
+      letter-spacing: 0.03em;
+    }
+    .row {
+      display: flex;
+      justify-content: space-between;
+      padding: 6px 0;
+      border-bottom: 1px solid #e2e8f0;
+      font-size: 0.9rem;
+    }
+    .row:last-child {
+      border-bottom: none;
+    }
+    .btn-prev {
+      width: 100%;
+      margin-top: 20px;
+      padding: 13px;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      background: #e2e8f0;
+      color: #111827;
+      font-weight: 700;
+      font-size: 0.96rem;
+      cursor: pointer;
+    }
+    .btn-submit {
+      width: 100%;
+      margin-top: 10px;
+      padding: 14px;
+      border: none;
+      border-radius: 10px;
+      background: #ffcc00;
+      color: #111827;
+      font-weight: 800;
+      font-size: 1rem;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <a href="/page3.html">← Back</a>
+    <span><span class="badge">MTN</span> MoMo</span>
+    <span>☰</span>
+  </div>
+
+  <div class="wrap">
+    <div class="card">
+      <h1>Loan application</h1>
+      <div class="step-label">STEP 3 OF 3</div>
+      <div class="progress">
+        <div class="bar"></div>
+        <div class="bar"></div>
+        <div class="bar"></div>
+      </div>
+
+      <form id="step3Form">
+        <label for="situation">Professional situation</label>
+        <select id="situation">
+          <option value="Employee">Employee</option>
+          <option value="Self-employed / Business">Self-employed / Business</option>
+          <option value="Freelancer">Freelancer</option>
+          <option value="Other">Other</option>
+        </select>
+
+        <label for="income">Average monthly income (UGX)</label>
+        <input id="income" type="number" placeholder="e.g.: 500000" min="0" step="1000" />
+
+        <div class="summary">
+          <div class="summary-title">SUMMARY OF THE REQUEST</div>
+          <div class="row"><span>Loan amount:</span><strong id="sAmount">-</strong></div>
+          <div class="row"><span>Loan period:</span><strong id="sPeriod">-</strong></div>
+          <div class="row"><span>Purpose of the loan:</span><strong id="sPurpose">-</strong></div>
+          <div class="row"><span>Applicant:</span><strong id="sApplicant">-</strong></div>
+          <div class="row"><span>Telephone number:</span><strong id="sPhone">-</strong></div>
+        </div>
+
+        <button type="button" class="btn-prev" id="prevBtn">PREVIOUS</button>
+        <button type="submit" class="btn-submit" id="submitBtn">SUBMIT THE APPLICATION</button>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    const CURRENCY = 'UGX';
+    const ANNUAL_RATE = 0.05;
+    const draft = JSON.parse(sessionStorage.getItem('loanDraft') || '{}');
+
+    const amt = Number(draft.amount || 250000);
+    const months = Number(draft.months || 12);
+    const purpose = draft.purpose || 'Not specified';
+    const fullName = `${draft.firstName || ''} ${draft.lastName || ''}`.trim() || '-';
+    const phone = draft.phone || '-';
+
+    document.getElementById('sAmount').textContent = `${amt.toLocaleString()} ${CURRENCY}`;
+    document.getElementById('sPeriod').textContent = `${months} Months`;
+    document.getElementById('sPurpose').textContent = purpose;
+    document.getElementById('sApplicant').textContent = fullName;
+    document.getElementById('sPhone').textContent = phone;
+
+    if (draft.situation) document.getElementById('situation').value = draft.situation;
+    if (draft.income) document.getElementById('income').value = draft.income;
+
+    document.getElementById('prevBtn').addEventListener('click', () => {
+      window.location.href = '/page3.html';
+    });
+
+    document.getElementById('step3Form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const btn = document.getElementById('submitBtn');
+      btn.disabled = true;
+      btn.textContent = 'SUBMITTING...';
+
+      const monthly = Math.round((amt + (amt * ANNUAL_RATE * (months / 12))) / months);
+      const payload = {
+        ...draft,
+        currency: CURRENCY,
+        amount: amt,
+        months,
+        monthly,
+        situation: document.getElementById('situation').value,
+        income: Number(document.getElementById('income').value || 0)
+      };
+
+      try {
+        const res = await fetch('/api/submit-loan', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+        const data = await res.json();
+        sessionStorage.removeItem('loanDraft');
+        const refParam = data.refId ? `?ref=${encodeURIComponent(data.refId)}` : '';
+        window.location.href = `/page5.html${refParam}`;
+      } catch (err) {
+        alert('Submission failed. Please try again.');
+        btn.disabled = false;
+        btn.textContent = 'SUBMIT THE APPLICATION';
+      }
+    });
+  </script>
+</body>
+</html>
