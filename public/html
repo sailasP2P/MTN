@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Loan Application — Step 1 of 3</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: #f3f6fb;
+      color: #111827;
+    }
+    .topbar {
+      background: #0b4f9c;
+      color: #ffffff;
+      padding: 14px 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 700;
+    }
+    .topbar a {
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 0.92rem;
+    }
+    .badge {
+      background: #ffcc00;
+      color: #111827;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: 0.9rem;
+    }
+    .wrap {
+      max-width: 500px;
+      margin: 24px auto;
+      padding: 0 14px 32px;
+    }
+    .card {
+      background: #ffffff;
+      border-radius: 16px;
+      padding: 22px;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+    }
+    h1 {
+      margin: 0 0 4px;
+      text-align: center;
+      color: #0b4f9c;
+      font-size: 1.45rem;
+    }
+    .step-label {
+      text-align: center;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: #6b7280;
+      letter-spacing: 0.04em;
+    }
+    .progress {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin: 14px 0 20px;
+    }
+    .bar {
+      height: 5px;
+      border-radius: 999px;
+      background: #e2e8f0;
+    }
+    .bar.active {
+      background: #0b4f9c;
+    }
+    label {
+      display: block;
+      font-weight: 600;
+      font-size: 0.9rem;
+      margin-top: 14px;
+    }
+    input, select, textarea {
+      width: 100%;
+      padding: 11px 12px;
+      margin-top: 6px;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      font-size: 0.96rem;
+      font-family: inherit;
+    }
+    textarea {
+      min-height: 90px;
+      resize: vertical;
+    }
+    .btn {
+      width: 100%;
+      margin-top: 20px;
+      padding: 14px;
+      border: none;
+      border-radius: 10px;
+      background: #ffcc00;
+      color: #111827;
+      font-weight: 800;
+      font-size: 1rem;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <a href="/index.html">← Back</a>
+    <span><span class="badge">MTN</span> MoMo</span>
+    <span>☰</span>
+  </div>
+
+  <div class="wrap">
+    <div class="card">
+      <h1>Loan application</h1>
+      <div class="step-label">STEP 1 OF 3</div>
+      <div class="progress">
+        <div class="bar active"></div>
+        <div class="bar"></div>
+        <div class="bar"></div>
+      </div>
+
+      <form id="step1Form">
+        <label for="loanType">Loan type</label>
+        <select id="loanType">
+          <option value="Personal loan">Personal loan</option>
+          <option value="Business loan">Business loan</option>
+          <option value="Emergency loan">Emergency loan</option>
+        </select>
+
+        <label for="loanAmount">Loan amount (UGX)</label>
+        <input id="loanAmount" type="number" value="250000" min="5000" step="500" required />
+
+        <label for="loanDuration">Loan duration</label>
+        <select id="loanDuration">
+          <option value="6">6 Months</option>
+          <option value="12" selected>12 Months</option>
+          <option value="24">24 Months</option>
+          <option value="36">36 Months</option>
+          <option value="48">48 Months</option>
+          <option value="60">60 Months</option>
+        </select>
+
+        <label for="purpose">Purpose of the loan</label>
+        <textarea id="purpose" placeholder="What will this loan be used for?"></textarea>
+
+        <button type="submit" class="btn">FOLLOWING</button>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    const draft = JSON.parse(sessionStorage.getItem('loanDraft') || '{}');
+    if (draft.loanType) document.getElementById('loanType').value = draft.loanType;
+    if (draft.amount) document.getElementById('loanAmount').value = draft.amount;
+    if (draft.months) document.getElementById('loanDuration').value = draft.months;
+    if (draft.purpose) document.getElementById('purpose').value = draft.purpose;
+
+    document.getElementById('step1Form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const updated = {
+        ...draft,
+        loanType: document.getElementById('loanType').value,
+        amount: Number(document.getElementById('loanAmount').value),
+        months: Number(document.getElementById('loanDuration').value),
+        purpose: document.getElementById('purpose').value.trim()
+      };
+      sessionStorage.setItem('loanDraft', JSON.stringify(updated));
+      window.location.href = '/page3.html';
+    });
+  </script>
+</body>
+</html>
